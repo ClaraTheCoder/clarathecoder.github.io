@@ -2,6 +2,7 @@
   "color": {
     "$type": "color",
     "bg": { "$value": "{color.neutral.50}" },
+    "surface": { "$value": "{color.white}" },
     "surface-hover": { "$value": "{color.neutral.50}" },
     "text": { "$value": "{color.neutral.900}" },
     "border": { "$value": "{color.neutral.300}" },
@@ -10,8 +11,8 @@
     "surface-shadow": {
       "$value": "0 0 0 1px color-mix(in srgb, {color.accent} 30%, transparent), 0 0 18px color-mix(in srgb, {color.accent} 28%, transparent)"
     },
-    "accent": { "$value": "{color.celadon.700}" },
-    "accent-hover": { "$value": "{color.celadon.800}" },
+    "accent": { "$value": "{color.celadon.800}" },
+    "accent-hover": { "$value": "{color.celadon.850}" },
     "accent-subtle": { "$value": "{color.celadon.100}" },
     "accent-subtle-hover": { "$value": "{color.celadon.200}" }
   }

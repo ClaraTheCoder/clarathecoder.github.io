@@ -21,7 +21,7 @@ See `docs/adr/`: 0001 static Astro + React islands · 0002 vanilla CSS + cascade
 
 ## Writing
 
-Posts live in `apps/site/src/content/writing/` (a content collection, `src/content.config.ts`). Before working on the Neo posts, read `docs/writing/neo.md`.
+Posts live in `apps/site/src/content/writing/` (a content collection, `src/content.config.ts`). Before drafting or suggesting edits to any post, read `docs/writing/style.md` (Clara's writing style); after she edits a draft, update its rules in place with anything new.
 
 ## Commands
 

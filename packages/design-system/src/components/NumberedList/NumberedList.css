@@ -1,0 +1,56 @@
+@layer reset, base, components, utilities;
+
+@layer components {
+  /* Selectors are doubled with the root so they outrank `.prose ol` and
+     `.prose li + li` in a post. */
+  .numbered-list.numbered-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: numbered-list;
+  }
+
+  .numbered-list .numbered-list__item {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    column-gap: var(--space-400);
+    margin: 0;
+    counter-increment: numbered-list;
+    break-inside: avoid;
+  }
+
+  .numbered-list .numbered-list__item + .numbered-list__item {
+    margin-block-start: var(--space-500);
+  }
+
+  /* The ol already gives assistive tech the number, so the drawn one has empty alt. */
+  .numbered-list__item::before {
+    content: counter(numbered-list) / '';
+    display: grid;
+    place-items: center;
+    inline-size: 2em;
+    block-size: 2em;
+    font-family: var(--text-heading-4-font-family);
+    font-weight: var(--font-weight-semibold);
+    font-variant-numeric: lining-nums;
+    line-height: var(--font-line-height-tight);
+    color: var(--color-accent);
+    border: var(--surface-border-width) solid var(--color-accent);
+    border-radius: var(--numbered-list-marker-radius);
+  }
+
+  .numbered-list__text {
+    text-wrap: pretty;
+  }
+
+  /* MDX wraps multi-line children in a <p>; run it in after the lead. */
+  .numbered-list .numbered-list__text > p {
+    display: inline;
+    margin: 0;
+    text-indent: 0;
+  }
+
+  .numbered-list__lead {
+    font-weight: var(--font-weight-bold);
+  }
+}

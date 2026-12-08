@@ -1,0 +1,6 @@
+{
+  "card": {
+    "border-width": { "$value": "{surface.border-width}" },
+    "shadow": { "$value": "{color.surface-shadow}" }
+  }
+}

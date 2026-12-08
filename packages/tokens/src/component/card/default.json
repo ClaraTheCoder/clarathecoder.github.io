@@ -1,0 +1,10 @@
+{
+  "card": {
+    "primary-bg": { "$value": "{color.accent-subtle}" },
+    "border-width": { "$value": "0px" },
+    "border-color": { "$value": "{color.accent}" },
+    "secondary-border-color": { "$value": "{card.border-color}" },
+    "shadow": { "$value": "none" },
+    "secondary-shadow": { "$value": "{card.shadow}" }
+  }
+}

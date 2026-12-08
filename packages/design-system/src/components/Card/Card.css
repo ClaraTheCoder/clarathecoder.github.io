@@ -1,0 +1,67 @@
+@layer reset, base, components, utilities;
+
+@layer components {
+  .card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-600);
+    padding: var(--grid-gutter);
+    color: var(--color-text);
+    border: var(--card-border-width) solid var(--card-border-color);
+    border-radius: var(--surface-radius);
+    box-shadow: var(--card-shadow);
+    backdrop-filter: var(--color-surface-backdrop);
+    -webkit-backdrop-filter: var(--color-surface-backdrop);
+  }
+
+  .card--primary {
+    background: var(--card-primary-bg);
+  }
+
+  .card--secondary {
+    border-width: var(--surface-border-width);
+    border-color: var(--card-secondary-border-color);
+    box-shadow: var(--card-secondary-shadow);
+  }
+
+  /* Doubled with the root so a heading in a post's prose doesn't take its top margin. */
+  .card.card > :is(h1, h2, h3, h4, h5, h6) {
+    margin-block-start: 0;
+  }
+
+  /* A card's heading sits a step below the section headings around it. */
+  .card.card > h2 {
+    font-family: var(--text-heading-3-font-family);
+    font-size: var(--text-heading-3-font-size);
+    font-weight: var(--text-heading-3-font-weight);
+    line-height: var(--text-heading-3-line-height);
+    letter-spacing: var(--text-heading-3-letter-spacing);
+    text-transform: var(--text-heading-3-text-transform);
+  }
+
+  .card p + p {
+    margin-block-start: var(--space-400);
+  }
+
+  .card--2-col {
+    container-type: inline-size;
+  }
+
+  @container (min-width: 52rem) {
+    .card--2-col > :not(:is(h1, h2, h3, h4, h5, h6)) {
+      column-count: 2;
+      column-gap: var(--grid-gutter);
+      orphans: 2;
+      widows: 2;
+    }
+
+    .card--2-col p {
+      break-inside: avoid;
+    }
+  }
+
+  .card--primary strong {
+    font-weight: var(--font-weight-bold);
+    color: var(--color-accent);
+  }
+}

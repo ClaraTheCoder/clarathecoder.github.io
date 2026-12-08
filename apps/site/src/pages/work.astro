@@ -19,8 +19,8 @@ const principles = [
     body: 'Much of my work has involved making sense of big, complex digital systems, and looking for the small changes that give a system room to grow. Coding agents can build components faster than I can these days, but they still need someone who can keep the big picture in mind. People and processes are a vital part of any software system too.',
   },
   {
-    title: 'I ask “why” a until it’s a bit annoying.',
-    body: 'I’m curious about everything, and I’d rather solve a problem than just close a ticket. As much as I enjoy well-crafted code, I care more about the people using it than about writing the perfect abstraction. That makes me pretty good at translating between business, design and code, and my favourite days are when I build a tool that turns a month of boring work into an afternoon, or gives users what they need so they can maybe spend a little less time online.',
+    title: 'I never stop asking ask “why”.',
+    body: 'I’m curious about everything, and I’d rather solve a problem than just close a ticket. As much as I enjoy well-crafted code, I care more about the people using it than about writing the perfect abstraction. That makes me pretty good at translating between business, design and code, and my favourite days are when I build a tool that turns a month of boring work into an afternoon, or gives users what they need quickly (so they can maybe spend a little less time online).',
   },
   {
     title: 'I do good work in good company.',
@@ -70,7 +70,7 @@ const labelLogo = (svg: string, name: string) => {
         I’m a creative engineer who’s spent 12 years building websites, apps and design systems. I work on a contract basis, and short projects of three to six months are where I often do my best work, but I’m open to longer contracts too.
       </Text>
       <Text variant="lead">
-        I’m generally only interested in permanent roles if you’re a charity or a co-operative, or the work is exceptionally interesting and unusual. If you’ve got something in mind, <Link href={`mailto:${SITE.email}`}>send me an email</Link>.
+        I’m generally only interested in permanent roles if you’re a charity or a co-operative, or the work is exceptionally interesting. If you’ve got something in mind, <Link href={`mailto:${SITE.email}`}>send me an email</Link>.
       </Text>
     </Hero>
 
@@ -94,7 +94,7 @@ const labelLogo = (svg: string, name: string) => {
 
     <Grid as="section" className="entrance-stagger" aria-labelledby="case-study-title" columns={{ initial: 1, lg: 12 }} gapX="var(--grid-gutter)" gapY="500">
       <Box className="work-rail" gridColumn={{ lg: '1 / 5' }}>
-        <Text variant="heading-2" as="h2" id="case-study-title">Case study: Vodafone’s first AI-native design system</Text>
+        <Text variant="heading-1" as="h2" id="case-study-title">Case study: Vodafone’s first AI-native design system</Text>
       </Box>
       <Flex direction="column" gap="700" gridColumn={{ lg: '5 / -1' }}>
         <Video
@@ -107,7 +107,7 @@ const labelLogo = (svg: string, name: string) => {
         </Video>
         <div class="prose">
           <Text variant="lead">
-            Neo is Vodafone’s new global design system, used by teams across the company on web and React Native. In 2026, I joined a small team of designers to architect the foundations, build the core components, and make it a system that coding agents can use to build a working, on-brand page with a single prompt.
+            Neo is Vodafone’s new global design system, used by teams across the company on web and React Native. In 2026, I joined a small team of designers to architect the foundations, build the core components, and make it a system that coding agents can use to build a working, on-brand page with a single prompt. I’ve written more about Neo below:
           </Text>
         </div>
         {
@@ -146,7 +146,7 @@ const labelLogo = (svg: string, name: string) => {
         {
           waysToWork.map((item) => (
             <Flex as="li" direction="column" gap="300">
-              <Text variant="heading-5" as="h3">{item.title}</Text>
+              <Text variant="heading-4" as="h3">{item.title}</Text>
               <Text color="muted">{item.body}</Text>
             </Flex>
           ))

@@ -1,0 +1,109 @@
+---
+title: Teaching agents to build with Neo
+description: How Vodafone’s design system presents itself to coding agents, and how benchmarking showed us where to improve
+date: 2026-12-08
+series: neo
+video:
+  label: Migrating a page to Neo with one prompt
+  poster: /videos/neo-migration-promo-poster.jpg
+  captions: /videos/neo-migration-promo.en.vtt
+  transcript: /transcripts/neo-migration-promo/
+  sources:
+    - src: /videos/neo-migration-promo-1080.mp4
+      media: '(min-width: 52rem)'
+    - src: /videos/neo-migration-promo-720.mp4
+---
+import { Card, Text } from '@clara/design-system';
+
+<Text as="div" variant="lead">
+Coding agents are changing how teams build pages faster than anyone can write best practices for them. Instead of guessing, or taking an expert’s word for what works, I built a benchmark that tests real models against Neo, Vodafone’s design system, and used it to decide what to change.
+</Text>
+
+<Card columns={2}>
+
+## Impact
+
+  <Text as="div">
+    <strong>I built a benchmark that tests real models against Neo’s agent tooling</strong>, with a clean agent configuration and a fixed starting page for every run, so we could change one thing at a time and decide what to improve from evidence instead of guesswork.
+
+    The benchmark found 4 problems in the library itself, including an accessibility bug in Accordion, and I fixed them in the next release.
+
+    When I reran the migration on that release, an agent migrated a mock-up of the UK landing page to Neo in <strong>under 20 minutes from one prompt</strong>, using the correct Neo components and tokens. It had no Neo design to follow, only the old page, so <strong>migrating a page can bypass Figma</strong>, and instead be done quickly in code, by an engineer or designer with LLM assistance.
+  </Text>
+</Card>
+
+## Where we started
+
+An agent can’t understand your design system by default – it can inspect the published packages, and search for components and variants, but it’s token intensive. Imagine having to reverse-engineer a design system yourself from only the compiled code, with no docs. I’ve had to do it a few times as an engineer, but it’s slow and laborious work. Instead, we give the agent machine-readable docs. There are several approaches emerging for this work – Cassie Groos is working on [human-readable Component Requirements Documents](https://www.designsystemscollective.com/probabilistic-isnt-a-dirty-word-37fa836bedd8), and others are writing a [DESIGN.md file per component](https://josefrichter.design/blog/agentic-design-system#step-3-authoring-intent-based-ui-metadata-for-mcp), but we decided to follow Murphy Trueman’s [Design Systems for AI](https://designsystemsforai.com). Each component has a JSON metadata file, something like this:
+
+```
+{
+  "$schema": "https://example.com/schemas/component.schema.json",
+  "name": "Button",
+  "summary": "Primary interactive element for user actions",
+  "description": "Allows the user to trigger an event or action in the UI. Often used inside more complex components and patterns such as forms and modal dialogs.",
+  "category": "actions",
+  "options": {
+    "variant": {
+      "type": "enum",
+      "values": ["primary", "secondary", "danger"],
+      "default": "primary",
+      "description": "Visual hierarchy and semantic meaning"
+    },
+    "size": {
+      "type": "enum",
+      "values": ["small", "medium", "large"],
+      "default": "medium"
+    }
+  },
+  "props": {
+    "disabled": { "type": "boolean", "default": false },
+    "loading": { "type": "boolean", "default": false }
+  },
+  "usage": {
+    "when": "User needs to trigger an action or navigate",
+    "avoid": "Don't use for navigation that looks like text links",
+    "alternatives": ["Link", "IconButton"]
+  },
+  "composition": {
+    "canContain": ["Icon", "Text"],
+    "cannotContain": ["Button", "Input"]
+  }
+}
+```
+
+A script automatically pulls each component summary into an index on every build, included in the `llms.txt` file, which is the starting point for all agents looking at Neo:
+
+```
+## Web components
+
+- Accordion — A single expandable section — a heading that reveals its content when triggered. Usable on its own or grouped inside an AccordionGroup.
+- AiIconButton — IconButton's `ai` variant with `AnimatedAiIcon` pre-wired.
+- AnimatedAiIcon — The AI star icon in three fixed treatments — red, white, grey — with an optional looping animation, built on top of Icon.
+- AnimatedMenuIcon — Menu icon that morphs between a hamburger and a close (X) when its open state changes, built on top of Icon.
+- ArticleCard — Editorial card with an inset top image, optional media pill, clamped copy, and an optional link row with animated arrow.
+- AvatarButton — Interactive avatar button with optional indicator ring, name, and caption.
+- AvatarThumbnail — Small visual representing a person, team member, or user.
+```
+
+In theory this means that consumers can just point their agent at Neo with a simple prompt of 2–3 lines to build or migrate a page. There’s no need for complicated prompt engineering because all the context required is already embedded in the Neo package. It seemed to be working well when we first set it up, but we wanted to test it.
+
+## Building the harness
+
+The harness is a simple script which opens Claude Code and gives it a prompt, then records the result. A benchmark is only useful if every run can be repeated with one thing changed, so each run uses a clean agent configuration with no memory, plugins or personal settings. I built a template mocking up a page that might need to be migrated from the old design system (I based this on the current UK landing page), so the prompt ran from the exact same baseline every time.
+
+I tested against three workflows: building from a Figma design, building from a written brief with no design at all, and migrating an existing page from the previous design system. I ran each one on Claude Haiku, Sonnet, and Opus, and GPT Astra.
+
+I didn’t want the AI to mark its own homework, but it did give me some basic data on how well each run went – whether it built cleanly, kept the same content, was built from Neo’s components, and passed automated accessibility checks at two widths. Token usage figures came from the session logs, and I reviewed the code it produced to see how close to production-ready it was.
+
+## What it found
+
+The agents did better than I expected. All 11 runs compiled, and all but one used Neo components and tokens correctly. The run testing a migration with no Figma file shocked me the most, producing results very similar to what our design team had mocked up, and using real Neo components correctly. Especially for lower-traffic pages, this result means that migrating might not need a designer every time.
+
+The benchmark also found bugs that had slipped past our testing: an Accordion accessibility bug that left links in closed panels focusable, footer landmarks, grid widths and a misleading import instruction. I fixed them in the next version and ran the migration again. It took about the same time, 19 minutes 31 seconds, and the result was more accurate, using 27 stable Neo components and no hard-coded colours. This was a great way to find bugs in the system as we weren’t hearing much back from teams yet, so we couldn’t tell whether people were running into issues and not reporting them.
+
+## What’s next
+
+Plain files were the right place to start, as they’re versioned with the package, there’s nothing to host, and we don’t need permission or organisation policy exemptions to use them. In a small, lean design system team that was just starting out, this was a quick way to start making the system legible to agents. However, [research from Atlassian](https://www.atlassian.com/blog/how-we-build/atlassians-design-md-is-here-what-we-learned-testing-portable-design-context-in-practice) shows that an MCP could achieve even better results with less than half the token usage of a single DESIGN.md file.
+
+Not every team has found the same: Stripe started with an MCP server that understood its design documentation, found it [wasn’t specific enough](https://www.youtube.com/watch?v=GLvFTMtw4Jk&t=665s), and replaced it with a CLI built on its design system. This is why benchmarking is so valuable. These tools are so new that we don’t yet have well-researched best practices, and every team has different needs and trade-offs. So, next up with Neo is testing an MCP server – starting with something simple, seeing where it does well and where a CLI tool or `llms.txt` might actually beat it, and iterating from actual data rather than vibes.
