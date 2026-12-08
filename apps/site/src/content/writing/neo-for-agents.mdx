@@ -13,10 +13,13 @@ video:
       media: '(min-width: 52rem)'
     - src: /videos/neo-migration-promo-720.mp4
 ---
+
 import { Card, Text } from '@clara/design-system';
 
 <Text as="div" variant="lead">
-Coding agents are changing how teams build pages faster than anyone can write best practices for them. Instead of guessing, or taking an expert’s word for what works, I built a benchmark that tests real models against Neo, Vodafone’s design system, and used it to decide what to change.
+  Coding agents are changing how teams build pages faster than anyone can write best practices for
+  them. Instead of guessing, or taking an expert’s word for what works, I built a benchmark that
+  tests real models against Neo, Vodafone’s design system, and used it to decide what to change.
 </Text>
 
 <Card columns={2}>
@@ -29,6 +32,7 @@ Coding agents are changing how teams build pages faster than anyone can write be
     The benchmark found 4 problems in the library itself, including an accessibility bug in Accordion, and I fixed them in the next release.
 
     When I reran the migration on that release, an agent migrated a mock-up of the UK landing page to Neo in <strong>under 20 minutes from one prompt</strong>, using the correct Neo components and tokens. It had no Neo design to follow, only the old page, so <strong>migrating a page can bypass Figma</strong>, and instead be done quickly in code, by an engineer or designer with LLM assistance.
+
   </Text>
 </Card>
 

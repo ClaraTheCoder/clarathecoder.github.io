@@ -2,7 +2,7 @@ import {
   type CSSProperties,
   type ReactNode,
   type TrackHTMLAttributes,
-  type VideoHTMLAttributes
+  type VideoHTMLAttributes,
 } from 'react';
 import { Button } from '../Button';
 import { Flex } from '../Layout';

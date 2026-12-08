@@ -17,11 +17,15 @@ video:
 import { Card, Image, NumberedList, NumberedListItem, Text } from '@clara/design-system';
 
 <Text as="div" variant="lead">
-  Before Neo, design lived primarily in Figma, with different code implementations scattered across products and markets.
+  Before Neo, design lived primarily in Figma, with different code implementations scattered across
+  products and markets.
 </Text>
 
 <Text as="div" variant="lead">
-  Neo is Vodafone's global design system, and the first to bring engineers into the core team alongside designers. I was brought in to help architect the core of Neo and build its React components, making sure it was accessible to WCAG 2.2 AA and tested across every brand, theme, breakpoint and locale.
+  Neo is Vodafone's global design system, and the first to bring engineers into the core team
+  alongside designers. I was brought in to help architect the core of Neo and build its React
+  components, making sure it was accessible to WCAG 2.2 AA and tested across every brand, theme,
+  breakpoint and locale.
 </Text>
 
 <Card columns={2}>
@@ -74,12 +78,28 @@ The pipeline is a deterministic script (no LLMs, as the tokens had to be exactly
 <div className="breakout">
   <Image
     src={{
-      initial: { srcSet: '/images/neo-foundations/token-pipeline-mobile-light.webp', width: 1020, height: 1314 },
-      sm: { srcSet: '/images/neo-foundations/token-pipeline-desktop-light.webp', width: 1604, height: 400 },
+      initial: {
+        srcSet: '/images/neo-foundations/token-pipeline-mobile-light.webp',
+        width: 1020,
+        height: 1314,
+      },
+      sm: {
+        srcSet: '/images/neo-foundations/token-pipeline-desktop-light.webp',
+        width: 1604,
+        height: 400,
+      },
     }}
     dark={{
-      initial: { srcSet: '/images/neo-foundations/token-pipeline-mobile-dark.webp', width: 1020, height: 1314 },
-      sm: { srcSet: '/images/neo-foundations/token-pipeline-desktop-dark.webp', width: 1604, height: 400 },
+      initial: {
+        srcSet: '/images/neo-foundations/token-pipeline-mobile-dark.webp',
+        width: 1020,
+        height: 1314,
+      },
+      sm: {
+        srcSet: '/images/neo-foundations/token-pipeline-desktop-dark.webp',
+        width: 1604,
+        height: 400,
+      },
     }}
     alt="A diagram of the token pipeline: in Figma, the value #E60000 is the primitive token primary/500, which the component token button/primary uses. The token pipeline, built on Style Dictionary, turns it into a pull request with CSS, Tailwind and React Native packages."
     maxWidth={{ initial: '400px', sm: 'none' }}
@@ -98,12 +118,28 @@ When Neo started, we knew we'd have to meet WCAG 2.2 AA, which the European Acce
 <div className="breakout">
   <Image
     src={{
-      initial: { srcSet: '/images/neo-foundations/datepicker-locales-mobile-light.webp', width: 1029, height: 438 },
-      sm: { srcSet: '/images/neo-foundations/datepicker-locales-desktop-light.webp', width: 2202, height: 896 },
+      initial: {
+        srcSet: '/images/neo-foundations/datepicker-locales-mobile-light.webp',
+        width: 1029,
+        height: 438,
+      },
+      sm: {
+        srcSet: '/images/neo-foundations/datepicker-locales-desktop-light.webp',
+        width: 2202,
+        height: 896,
+      },
     }}
     dark={{
-      initial: { srcSet: '/images/neo-foundations/datepicker-locales-mobile-dark.webp', width: 1029, height: 438 },
-      sm: { srcSet: '/images/neo-foundations/datepicker-locales-desktop-dark.webp', width: 2202, height: 896 },
+      initial: {
+        srcSet: '/images/neo-foundations/datepicker-locales-mobile-dark.webp',
+        width: 1029,
+        height: 438,
+      },
+      sm: {
+        srcSet: '/images/neo-foundations/datepicker-locales-desktop-dark.webp',
+        width: 2202,
+        height: 896,
+      },
     }}
     alt="The DatePicker set to 5 September 2026 in English (UK), English (US) and Arabic: the UK shows 05/09/2026 with weeks starting on Monday, the US shows 9/5/2026 with weeks starting on Sunday, and Arabic is mirrored right to left"
     caption="The same DatePicker in different locales. Date formats, the first day of the week and right-to-left layout all come from the base layer."
