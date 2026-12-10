@@ -1,0 +1,144 @@
+---
+import Base from '../layouts/Base.astro';
+import { Hero, Text, Link, Button, Grid, Box, Testimonial } from '@clara/design-system';
+import { SITE } from '../data/site';
+
+const CV_PDF = '/clara-jordan-cv.pdf';
+
+interface Role {
+  company: string;
+  role?: string;
+  dates: string;
+  type?: string;
+  technologies: string;
+  summary?: string;
+  clients?: { name: string; points: string[] }[];
+}
+
+const experience: Role[] = [
+  {
+    company: 'Freelance',
+    dates: '2021 – 2023; 2025 – present',
+    technologies: 'React, Next.js, TypeScript, AI/LLMs',
+    clients: [
+      {
+        name: 'Vodafone',
+        points: [
+          'Architected and built a React design system, to be used globally across many brands. Successfully handed over to the internal team after adoption by several products.',
+          'Created pipelines to pull design tokens from Figma automatically and add theming to whitelabelled components, so design changes and sub-brand themes could be implemented without engineering effort.',
+          'Optimised the system for LLM consumption by creating structured metadata, as well as connecting to newly-available tools in Figma (Code Connect, Figma Make) - enabling AI agents to scaffold high quality new pages using real components in under ten minutes.',
+        ],
+      },
+      {
+        name: 'United Nations Office for the Coordination of Humanitarian Affairs',
+        points: [
+          'Built a new GraphQL API and React frontend for a legacy internal application.',
+          'Ensured system stability and data consistency through comprehensive backend unit and integration tests, reducing production errors in critical funding workflows.',
+        ],
+      },
+    ],
+  },
+  {
+    company: 'CreateFuture',
+    role: 'Lead Software Engineer',
+    dates: '2023 – 2025',
+    type: 'Digital consultancy',
+    technologies: 'React, React Native, Next.js, TypeScript',
+    summary:
+      'Led the development of a React/TypeScript web application and React Native mobile app. Played a key role in planning and architecture discussions with the client team, resulting in changing their opinion from sceptical of consultancies to engaging us for work beyond the initial scope. Proactively identified and addressed technical debt. Promoted team alignment by running retrospectives and Ways of Working sessions, and resolving any blockers or issues. Coached a direct report to set goals in line with business objectives and achieve a promotion.',
+  },
+  {
+    company: 'Hurricane Modular Commerce',
+    role: 'Senior Frontend Developer',
+    dates: '2019 – 2021',
+    type: 'eCommerce SaaS',
+    technologies: 'Vue.js, Vuex, TypeScript, Jest, Cypress, Webpack, WebSockets',
+    summary:
+      'Created a scalable and secure foundation by transitioning from the deprecated AngularJS platform to Vue.js while keeping all existing functionality; this enabled the rapid launch of a customer admin portal and introducing support for white-labelling and internationalisation.',
+  },
+  {
+    company: 'U Account',
+    role: 'Senior Frontend Developer',
+    dates: '2017 – 2019',
+    type: 'FinTech',
+    technologies: 'Vue.js, Vuex, jQuery, Jest, Cypress',
+    summary:
+      'Worked on a customer-facing banking site and internal CRM. Championed a new component library that saved significant development time during a subsequent rebrand. Led an initiative that boosted median Lighthouse accessibility page scores from 68% to 94%.',
+  },
+  {
+    company: 'The Black Eye Project',
+    role: 'Web Developer',
+    dates: '2016 – 2017',
+    type: 'Advertising agency',
+    technologies: 'Vue.js, jQuery, WordPress, Ruby on Rails',
+  },
+  {
+    company: 'Building Blocks',
+    role: 'Junior Frontend Developer',
+    dates: '2015 – 2016',
+    type: 'Digital agency',
+    technologies: 'jQuery, Angular JS',
+  },
+];
+
+---
+
+<Base title="CV" description="Consultant software engineer specialising in React and design systems.">
+  <div class="page">
+    <Hero title="Clara Jordan">
+      <Button slot="actions" as="a" href={CV_PDF} download="Clara Jordan - CV.pdf">Download as PDF</Button>
+      <Text variant="lead">
+        Consultant software engineer with over a decade of experience building web applications for clients of all sizes - from local businesses to the United Nations. Expert in the React ecosystem, with a proven track record of leading cross-functional teams, championing code quality, and bridging the gap between business requirements, design and code. I have a particular interest in design systems, and projects that make a positive impact in the world.
+      </Text>
+      <p>South Yorkshire, UK/Remote</p>
+      <ul class="cv-contact">
+        <li><Link href={`mailto:${SITE.email}`}>{SITE.email}</Link></li>
+        <li><Link href={SITE.social.linkedin}>LinkedIn</Link></li>
+        <li><Link href={SITE.social.github}>GitHub</Link></li>
+      </ul>
+    </Hero>
+
+    <Grid as="section" aria-labelledby="experience" columns={{ initial: 1, lg: 12 }} gapX="var(--grid-gutter)" gapY="500">
+      <Box className="work-rail" gridColumn={{ lg: '1 / 5' }}>
+        <Text variant="heading-1" as="h2" id="experience">Experience</Text>
+      </Box>
+      <Box className="prose cv-body" gridColumn={{ lg: '5 / -1' }}>
+        {
+          experience.map((job) => (
+            <>
+              <h3>{job.role ? `${job.company} · ${job.role}` : job.company}</h3>
+              <Text color="muted">{job.type ? `${job.dates} · ${job.type}` : job.dates}</Text>
+              <p>
+                <strong>Key technologies</strong> {job.technologies}
+              </p>
+              {job.summary && <p>{job.summary}</p>}
+              {job.clients?.map((client) => (
+                <>
+                  <h4>{client.name}</h4>
+                  <ul>
+                    {client.points.map((point) => (
+                      <li>{point}</li>
+                    ))}
+                  </ul>
+                </>
+              ))}
+            </>
+          ))
+        }
+      </Box>
+    </Grid>
+
+    <Grid as="section" aria-labelledby="education" columns={{ initial: 1, lg: 12 }} gapX="var(--grid-gutter)" gapY="500">
+      <Box className="work-rail" gridColumn={{ lg: '1 / 5' }}>
+        <Text variant="heading-1" as="h2" id="education">Education</Text>
+      </Box>
+      <Box className="prose cv-body" gridColumn={{ lg: '5 / -1' }}>
+        <h3>The Open University · 1st Class BSc (Hons)</h3>
+        <Text color="muted">Graduated 2018 · Open Degree</Text>
+        <p>
+          Third-year modules included IT systems: planning for success (90%); Web, mobile and cloud technologies (93%); and Software development with Java (96%).
+        </p>
+      </Box>
+    </Grid>
+  </div>
+</Base>

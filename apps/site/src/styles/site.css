@@ -122,6 +122,28 @@
     }
   }
 
+  /* CV contact links: one wrapping row, separated by middots. */
+  .prose .cv-contact {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-200) var(--space-300);
+    padding: 0;
+    list-style: none;
+  }
+  .prose .cv-contact li {
+    margin: 0;
+  }
+  .cv-contact li:not(:last-child)::after {
+    content: '·';
+    margin-inline-start: var(--space-300);
+    color: var(--color-text-muted);
+  }
+
+  /* The CV's right-hand column starts flush with its rail heading. */
+  .cv-body > :first-child {
+    margin-block-start: 0;
+  }
+
   .logo-wall,
   .work-cards {
     list-style: none;
