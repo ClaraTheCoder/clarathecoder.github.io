@@ -6,7 +6,8 @@
   "sideEffects": [
     "*.css",
     "./src/components/Video/video-play-cover.ts",
-    "./src/components/Testimonial/testimonial-words.ts"
+    "./src/components/Testimonial/testimonial-words.ts",
+    "./src/components/TableOfContents/toc-progress.ts"
   ],
   "exports": {
     ".": "./src/index.ts",
